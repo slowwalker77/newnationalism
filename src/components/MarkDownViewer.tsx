@@ -8,7 +8,6 @@ import { materialDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import Image from 'next/image';
 import { isValidImageUrl } from '@/utils/security';
 
-// HTML을 해석한 뒤 허용된 태그와 속성만 남긴다
 const schema = { ...defaultSchema, tagNames: [...(defaultSchema.tagNames || []), 'center'] };
 
 interface MarkDownViewerProps {
@@ -16,6 +15,11 @@ interface MarkDownViewerProps {
 }
 
 export default function MarkDownViewer({ content }: MarkDownViewerProps) {
+  const normalizedContent = content.replace(
+    /(<img[^>]+src=["'])\/\//gi,
+    '$1https://'
+  );
+
   return (
     <div className="prose prose-lg max-w-none">
       <ReactMarkdown
@@ -41,11 +45,12 @@ export default function MarkDownViewer({ content }: MarkDownViewerProps) {
             );
           },
           img: (image) => {
-            // 이미지 URL 검증
-            const imageUrl = image.src || '';
+            let imageUrl = image.src || '';
+            if (imageUrl.startsWith('//')) imageUrl = `https:${imageUrl}`;
             const imageAlt = image.alt || '';
-            
+
             if (!isValidImageUrl(imageUrl)) {
+              console.warn('차단된 이미지 URL:', imageUrl);
               return (
                 <span className="w-full h-60 bg-muted rounded-lg flex items-center justify-center text-muted-foreground">
                   이미지를 로드할 수 없습니다
@@ -60,20 +65,17 @@ export default function MarkDownViewer({ content }: MarkDownViewerProps) {
                   alt={imageAlt.substring(0, 100)}
                   width={800}
                   height={400}
+                  unoptimized
                   className="rounded-lg shadow-md w-full h-auto"
-                  onError={() => {
-                    console.warn('Failed to load image:', imageUrl);
-                  }}
+                  onError={() => console.warn('이미지 로드 실패:', imageUrl)}
                 />
               </span>
             );
           },
           a: ({ href, children, ...props }) => {
-            // 링크 검증 및 보안 처리
             if (!href || typeof href !== 'string') {
               return <span>{children}</span>;
             }
-
             try {
               const url = new URL(href);
               if (!['http:', 'https:'].includes(url.protocol)) {
@@ -82,7 +84,6 @@ export default function MarkDownViewer({ content }: MarkDownViewerProps) {
             } catch {
               return <span>{children}</span>;
             }
-
             return (
               <a
                 href={href}
@@ -96,7 +97,7 @@ export default function MarkDownViewer({ content }: MarkDownViewerProps) {
             );
           },
           blockquote: ({ children, ...props }) => (
-            <blockquote 
+            <blockquote
               className="border-l-4 border-primary pl-4 italic my-6 text-muted-foreground"
               {...props}
             >
@@ -135,7 +136,7 @@ export default function MarkDownViewer({ content }: MarkDownViewerProps) {
           ),
         }}
       >
-        {content}
+        {normalizedContent}
       </ReactMarkdown>
     </div>
   );
