@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import pinnedData from '@/data/pinned.json';
 import { CalendarDays, ExternalLink, Printer, RefreshCw } from 'lucide-react';
-
-const pinned: { author: string; permlink: string; title: string; excerpt: string }[] = pinnedData;
 
 type Article = {
   author: string;
@@ -81,23 +78,8 @@ export default function NewspaperFrontPage() {
         </header>
 
         <nav className="paper-section-nav no-print" aria-label="신문 섹션">
-          <a href="#today-all">오늘의 전체 기사</a>{(data?.sections || []).map((section) => <Link key={section.id} href={`/section/${section.id}`}>{section.name}</Link>)}
+          <Link href="/top">주요기사</Link><a href="#today-all">오늘의 전체 기사</a>{(data?.sections || []).map((section) => <Link key={section.id} href={`/section/${section.id}`}>{section.name}</Link>)}
         </nav>
-
-        {pinned.length > 0 && <section className="paper-today-section">
-          <div className="paper-major-heading"><div><span className="paper-kicker">TOP STORIES</span><h1>주요 기사</h1></div></div>
-          <div className="paper-today-grid">
-            {pinned.map((article) => (
-              <article key={`${article.author}/${article.permlink}`} className="paper-today-card">
-                <div className="paper-today-copy">
-                  <h2><Link href={`/story/${encodeURIComponent(article.author)}/${encodeURIComponent(article.permlink)}`}>{article.title}</Link></h2>
-                  <p>{article.excerpt}</p>
-                  <div className="paper-article-meta">{article.author}</div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>}
 
         {loading && <div className="paper-status">스팀 블록체인에서 기사를 불러오고 있습니다…</div>}
         {!loading && error && <div className="paper-error">{error}<button onClick={load}>다시 시도</button></div>}
