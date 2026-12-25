@@ -206,7 +206,10 @@ export async function GET(request: NextRequest) {
 
   const todayArticles = results.flatMap((section) => (section.todayArticles || []).map((article: any) => ({
     ...article, sectionName: section.name, sectionAccount: section.account,
-  }))).sort((a, b) => b.created.localeCompare(a.created));
+  }))).sort((a, b) => {
+    const order = ['section-0', 'section-1', 'section-2', 'section-3', 'lotusofmymom', 'section-4'];
+    return order.indexOf(a.sectionAccount) - order.indexOf(b.sectionAccount) || b.created.localeCompare(a.created);
+  });
 
   return NextResponse.json({ date, todayArticles, sections: results }, {
     headers: { 'Cache-Control': 'no-store, max-age=0' },
