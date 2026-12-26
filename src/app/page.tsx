@@ -72,13 +72,13 @@ export default function NewspaperFrontPage() {
 
       <div className="paper-page">
         <header className="paper-masthead">
-          <div className="paper-masthead-top"><span>창간 디지털판</span><span>국가와 민족의 미래를 생각하는 신문</span><span>{displayDate(date)}</span></div>
+          <div className="paper-masthead-top"><span></span><span>청년과 서민, 국가와 민족의 미래를 위해</span><span>{displayDate(date)}</span></div>
           <Link href="/" className="paper-logo">청년신민족주의</Link>
-          <div className="paper-masthead-bottom"><span>민족의 현실을 직시하고 미래를 논하다</span><span>STEEM BLOCKCHAIN EDITION</span><span>총 {totalArticles}개 기사</span></div>
+          <div className="paper-masthead-bottom"><span>지정학적 대격변의 시대 미래를 논하다</span><span></span><span>총 {totalArticles}개 기사</span></div>
         </header>
 
         <nav className="paper-section-nav no-print" aria-label="신문 섹션">
-          <Link href="/top">주요기사</Link><a href="#today-all">오늘의 전체 기사</a>{(data?.sections || []).map((section) => <Link key={section.id} href={`/section/${section.id}`}>{section.name}</Link>)}
+          <Link href="/top">주요기사</Link><a href="#today-all">오늘의 기사</a>{(data?.sections || []).map((section) => <Link key={section.id} href={`/section/${section.id}`}>{section.name}</Link>)}
         </nav>
 
         {loading && <div className="paper-status">스팀 블록체인에서 기사를 불러오고 있습니다…</div>}
@@ -87,7 +87,7 @@ export default function NewspaperFrontPage() {
         {!loading && data && <>
           <section className="paper-today-section" id="today-all">
             <div className="paper-major-heading">
-              <div><span className="paper-kicker">TODAY&apos;S EDITION</span><h1>오늘의 전체 기사</h1></div>
+              <div><span className="paper-kicker">TODAY&apos;S EDITION</span><h1>오늘의 기사</h1></div>
               <span className="paper-total-count">당일 기사 {data.todayArticles.length}편</span>
             </div>
             {data.todayArticles.length === 0 ? <p className="paper-no-today">선택한 날짜에 새로 게시된 기사가 없습니다. 아래 섹션별 최신 기사를 확인해 주세요.</p> : <div className="paper-today-grid">
