@@ -90,7 +90,7 @@ export default function NewspaperFrontPage() {
               <div><span className="paper-kicker">TODAY&apos;S EDITION</span><h1>오늘의 기사</h1></div>
               <span className="paper-total-count">당일 기사 {data.todayArticles.length}편</span>
             </div>
-            {data.todayArticles.length === 0 ? <p className="paper-no-today">선택한 날짜에 새로 게시된 기사가 없습니다. 아래 섹션별 최신 기사를 확인해 주세요.</p> : <div className="paper-today-grid">
+            {data.todayArticles.length === 0 ? <p className="paper-no-today">선택한 날짜에 새로 게시된 기사가 없습니다. 아래 섹션별 기사를 확인해 주세요.</p> : <div className="paper-today-grid">
               {data.todayArticles.map((article, index) => (
                 <article key={`${article.author}/${article.permlink}`} className={`paper-today-card ${index === 0 ? (article.images[0] ? 'paper-today-featured' : 'paper-today-wide') : ''}`}>
                   {article.images[0] && <Link href={`/story/${encodeURIComponent(article.author)}/${encodeURIComponent(article.permlink)}`} className="paper-today-image"><img src={article.images[0]} alt="기사 대표 사진" loading="lazy"/></Link>}
@@ -106,7 +106,7 @@ export default function NewspaperFrontPage() {
           </section>
 
           <section className="paper-archive-area" id="sections">
-            <div className="paper-major-heading paper-archive-title"><div><span className="paper-kicker">FROM THE ARCHIVES</span><h1>섹션별 최신 기사</h1></div><span className="paper-total-count">분야별 최근 기사</span></div>
+            <div className="paper-major-heading paper-archive-title"><div><span className="paper-kicker">FROM THE ARCHIVES</span><h1>섹션별 기사</h1></div><span className="paper-total-count">분야별 최근 기사</span></div>
             <div className="paper-front-grid">
               {data.sections.map((section, sectionIndex) => {
                 const displayArticles = section.articles.length > 0 ? section.articles : section.todayArticles;
