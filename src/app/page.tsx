@@ -133,7 +133,7 @@ export default function NewspaperFrontPage() {
           </section>
         </>}
 
-        <footer className="paper-footer"><strong>청년신민족회보</strong><span>Steem 블록체인에 기록된 글을 바탕으로 발행합니다.</span><a className="no-print" href="https://steemit.com" target="_blank" rel="noreferrer">Steem <ExternalLink size={12}/></a></footer>
+        <footer className="paper-footer"><strong>청년신민족회보</strong></footer>
       </div>
       <style jsx global>{`
         * { box-sizing: border-box; }
