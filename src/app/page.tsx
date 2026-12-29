@@ -73,7 +73,7 @@ export default function NewspaperFrontPage() {
       <div className="paper-page">
         <header className="paper-masthead">
           <div className="paper-masthead-top"><span></span><span>청년과 서민, 국가와 민족의 미래를 위해</span><span>{displayDate(date)}</span></div>
-          <Link href="/" className="paper-logo">청년신민족주의</Link>
+          <Link href="/" className="paper-logo">청년신민족회보</Link>
           <div className="paper-masthead-bottom"><span>지정학적 대격변의 시대 미래를 논하다</span><span></span><span>총 {totalArticles}개 기사</span></div>
         </header>
 
@@ -133,7 +133,7 @@ export default function NewspaperFrontPage() {
           </section>
         </>}
 
-        <footer className="paper-footer"><strong>청년신민족주의</strong><span>Steem 블록체인에 기록된 글을 바탕으로 발행합니다.</span><a className="no-print" href="https://steemit.com" target="_blank" rel="noreferrer">Steem <ExternalLink size={12}/></a></footer>
+        <footer className="paper-footer"><strong>청년신민족회보</strong><span>Steem 블록체인에 기록된 글을 바탕으로 발행합니다.</span><a className="no-print" href="https://steemit.com" target="_blank" rel="noreferrer">Steem <ExternalLink size={12}/></a></footer>
       </div>
       <style jsx global>{`
         * { box-sizing: border-box; }

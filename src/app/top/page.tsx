@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import pinned from '@/data/pinned.json';
 
-export const metadata = { title: '주요기사 | 청년신민족주의' };
+export const metadata = { title: '주요기사 | 청년신민족회보' };
 
 const list = pinned as { author: string; permlink: string; title: string; excerpt: string }[];
 

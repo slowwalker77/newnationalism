@@ -28,13 +28,13 @@ export default function NewspaperArticlePage() {
 
   return <main className="story-page">
     <div className="story-top no-print">
-      <Link href="/">← 청년신민족주의 1면</Link>
+      <Link href="/">← 청년신민족회보 1면</Link>
       <div><span>STEEM BLOCKCHAIN EDITION</span><button onClick={() => window.print()} disabled={!article}><Printer size={14}/> PDF 저장 / 인쇄</button></div>
     </div>
     {loading && <p className="story-state">원문을 불러오고 있습니다…</p>}
     {error && <p className="story-state">{error}</p>}
     {article && <article className="story-paper">
-      <div className="story-kicker">청년신민족주의 · 원문 기사</div>
+      <div className="story-kicker">청년신민족회보 · 원문 기사</div>
       <h1>{article.title}</h1>
       <div className="story-byline">{article.author} · {new Date(article.created).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</div>
       <div className="story-body"><MarkDownViewer content={article.body}/></div>

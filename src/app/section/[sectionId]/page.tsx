@@ -68,12 +68,12 @@ export default function NewspaperSectionPage() {
   return (
     <main className="section-page">
       <div className="section-toolbar no-print">
-        <Link href="/"><ArrowLeft size={15}/> 청년신민족주의 1면</Link>
+        <Link href="/"><ArrowLeft size={15}/> 청년신민족회보 1면</Link>
         <button onClick={load} disabled={loading}><RefreshCw size={14}/> 새로고침</button>
       </div>
       <div className="section-paper">
         <header className="section-masthead">
-          <Link href="/" className="section-logo">청년신민족주의</Link>
+          <Link href="/" className="section-logo">청년신민족회보</Link>
           <div className="section-rule"><span>STEEM BLOCKCHAIN EDITION</span><span>분야별 기사</span></div>
         </header>
         <div className="section-heading">
@@ -107,7 +107,7 @@ export default function NewspaperSectionPage() {
             ))}
           </div>
         )}
-        <footer className="section-footer"><Link href="/">청년신민족주의 1면으로 돌아가기</Link></footer>
+        <footer className="section-footer"><Link href="/">청년신민족회보 1면으로 돌아가기</Link></footer>
       </div>
       <style jsx global>{`
         * { box-sizing:border-box; }
