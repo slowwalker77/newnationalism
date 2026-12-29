@@ -59,7 +59,7 @@ export default function NewspaperArticlePage() {
       .story-body blockquote { margin:1.5em 0; padding-left:1em; border-left:3px solid #b5a98f; color:#625b4e; }
       .story-paper footer { display:flex; justify-content:space-between; gap:12px; padding-top:18px; border-top:3px double #29251f; font-size:12px; }
       .story-paper footer a { color:#373126; text-decoration:none; font-weight:700; }
-      @media(max-width:600px) { .story-page { padding:10px; } .story-paper { padding:30px 20px; } .story-body { font-size:17px; line-height:1.9; } .story-top>div>span { display:none; } }
+      @media(max-width:600px) { .story-page { padding:10px; } .story-paper { padding:30px 20px; } .story-body { font-size:16px; line-height:1.9; } .story-top>div>span { display:none; } }
       @page { size:auto; margin:18mm 16mm; }
       @media print {
         body,.story-page { margin:0!important; padding:0!important; background:#fff!important; color:#111!important; }
