@@ -134,7 +134,7 @@ function toArticle(post: RawPost) {
 }
 
 async function loadSection(section: typeof SECTIONS[number], date: string, includeAll = false) {
-  const isCandidate = (post: RawPost) => Boolean(post.author && post.permlink && post.created)
+  const isCandidate = (post: RawPost) => !HIDDEN.has(post.permlink || '') && Boolean(post.author && post.permlink && post.created)
     && (!section.ownPostsOnly || post.author === section.account);
   const posts = await fetchBlogPosts(section.account, (collected) => {
     // 시작일이 있는 섹션: 계정 본인의 글이 시작일 이전까지 내려가면 충분
