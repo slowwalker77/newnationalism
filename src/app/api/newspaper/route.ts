@@ -9,6 +9,10 @@ const EURASIA_START_DATE = '2026-12-21';
 const FALLBACK_ARTICLES_PER_SECTION = 5;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
+// 신문에서 숨길 글의 고유주소
+const HIDDEN = new Set<string>([
+  'post-my9hmgov',
+]);
 
 const SECTIONS: { id: string; account: string; name: string; startDate?: string; ownPostsOnly?: boolean }[] = [
   { id: 'domestic', account: 'section-0', name: '국내문제' },
