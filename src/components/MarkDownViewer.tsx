@@ -15,7 +15,7 @@ interface MarkDownViewerProps {
 }
 
 export default function MarkDownViewer({ content }: MarkDownViewerProps) {
-  const normalizedContent = content.replace(
+  const normalizedContent = content.replace(/\s*(?:-{3,}\s*)?📰 이 글은 \[청년신민족회보\]\([^)]*\)에서 신문 형식으로 볼 수 있습니다\./g, '').replace(
     /(<img[^>]+src=["'])\/\//gi,
     '$1https://'
   );
