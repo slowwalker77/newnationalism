@@ -3,6 +3,9 @@ import './globals.css';
 
 export const metadata = {
   metadataBase: new URL('https://newnationalism.vercel.app'),
+  verification: {
+    other: { 'naver-site-verification': '4259a7305fd3020b5be966649359831510735d82' },
+  },
   title: '청년신민족회보 | 디지털 신문',
   description: '국가와 민족의 미래를 생각하는 독립 디지털 신문',
   alternates: {
