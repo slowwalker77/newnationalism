@@ -29,7 +29,7 @@ const SECTION_NAMES: Record<string, string> = {
   international: '국제정치',
   'regional-conflicts': '지역분쟁',
   references: '참고자료',
-  eurasia: '유라시아',
+  eurasia: '뉴스요약',
 };
 
 function formatDate(value: string) {

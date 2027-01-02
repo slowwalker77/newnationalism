@@ -20,7 +20,7 @@ const SECTIONS: { id: string; account: string; name: string; startDate?: string;
   { id: 'international', account: 'section-2', name: '국제정치' },
   { id: 'regional-conflicts', account: 'section-3', name: '지역분쟁' },
   { id: 'references', account: 'section-4', name: '참고자료' },
-  { id: 'eurasia', account: 'lotusofmymom', name: '유라시아', startDate: EURASIA_START_DATE },
+  { id: 'eurasia', account: 'lotusofmymom', name: '뉴스요약', startDate: EURASIA_START_DATE },
 ];
 
 type RawPost = {
